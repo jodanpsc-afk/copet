@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="card"><view class="row"><view class="icon">♡</view><view class="grow"><view class="section-title">{{pet.name || '宠物'}}的健康概览</view><view class="muted">基础项覆盖体重、疫苗、驱虫，与提醒闭环。</view></view></view></view>
+  <view class="quick-grid"><view wx:for="{{types}}" wx:key="key" data-type="{{item.key}}" bindtap="selectType" class="quick {{type===item.key?'active':''}}">{{item.short}}<text>{{item.label}}</text></view></view>
+  <view wx:if="{{type==='weight'}}">
+    <view class="label">记录体重 kg</view><input class="input" type="digit" data-field="weight" value="{{weight}}" bindinput="onInput" placeholder="4.2" />
+  </view>
+  <view wx:else>
+    <view class="label">{{currentTypeLabel}}名称</view><input class="input" data-field="itemName" value="{{itemName}}" bindinput="onInput" placeholder="例如：狂犬疫苗 / 体内驱虫" />
+    <view class="label">下次提醒时间（可选）</view><input class="input" data-field="nextReminderTime" value="{{nextReminderTime}}" bindinput="onInput" placeholder="2026-07-16T09:00:00" />
+  </view>
+  <view class="label">附件</view><view class="quick-grid" bindtap="chooseMedia"><view class="quick">图<text>上传附件</text></view><view class="quick">{{media.length}}<text>已上传</text></view></view>
+  <view class="label">备注</view><input class="input" data-field="remark" value="{{remark}}" bindinput="onInput" placeholder="食欲正常 / 接种地点 / 药品批次" />
+  <button class="btn" loading="{{saving}}" bindtap="saveHealth">保存健康记录</button>
+  <button class="btn secondary" bindtap="goTrend">查看健康趋势</button>
+  <view class="section-head"><view class="section-title">最近健康记录</view><view class="link">筛选</view></view>
+  <view wx:for="{{records}}" wx:key="id" class="list-row"><view class="icon">{{item.type}}</view><view class="grow"><view>{{item.type}}</view><view class="muted">{{item.record_date}} · {{item.remark}}</view></view></view>
+  <view class="notice">健康记录默认仅本人和授权家庭成员可见，未授权用户不可访问。</view>
+</view>

@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="top"><view><view class="muted">生日、到家日和重要时刻</view><view class="title">宠物纪念日</view></view></view>
+  <view wx:for="{{cards}}" wx:key="anniversary_id" class="card"><view class="section-title">{{item.title}}</view><view class="muted">{{item.text}}</view></view>
+  <view class="card">
+    <view class="section-title">新增自定义纪念日</view>
+    <input class="input" placeholder="纪念日名称" value="{{form.title}}" data-field="title" bindinput="input" />
+    <input class="input" placeholder="日期，如 2026-06-18" value="{{form.date}}" data-field="date" bindinput="input" />
+    <input class="input" type="number" placeholder="提前几天提醒" value="{{form.remind_days_before}}" data-field="remind_days_before" bindinput="input" />
+    <button class="btn" bindtap="submit">保存纪念日</button>
+  </view>
+  <view wx:for="{{anniversaries}}" wx:key="id" class="list-row">
+    <view class="grow"><view>{{item.title}}</view><view class="muted">{{item.date}} · {{item.is_auto?'自动':'自定义'}}</view></view>
+    <button class="mini-action" data-id="{{item.id}}" bindtap="reminder">铃</button>
+  </view>
+</view>

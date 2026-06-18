@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="label">提醒类型 *</view><view class="tabs"><view wx:for="{{types}}" wx:key="*this" data-type="{{item}}" bindtap="selectType" class="tab {{type===item?'active':''}}">{{item}}</view></view>
+  <view class="label">关联宠物</view><view class="picker">{{pet.name || '当前宠物'}}</view>
+  <view class="two-col"><view><view class="label">提醒日期</view><picker mode="date" value="{{date}}" bindchange="onDate"><view class="picker">{{date}}</view></picker></view><view><view class="label">提醒时间</view><picker mode="time" value="{{time}}" bindchange="onTime"><view class="picker">{{time}}</view></picker></view></view>
+  <view class="label">重复规则</view><view class="picker">每天重复</view>
+  <view class="label">备注</view><input class="input" bindinput="onRemark" placeholder="晚饭 45g，观察食欲" />
+  <view class="card" bindtap="askSubscribe"><view class="row"><view class="icon">订</view><view class="grow"><view>订阅消息授权</view><view class="muted">未授权时仍保存站内提醒，但不会收到微信订阅消息。</view></view><view class="switch {{subscribeEnabled?'on':''}}"></view></view></view>
+  <view class="notice">周期提醒完成后会计算下一次时间；到期任务进入首页今日待办，可完成、延期、跳过或修改。</view>
+  <button class="btn" loading="{{saving}}" bindtap="submit">保存提醒</button>
+</view>

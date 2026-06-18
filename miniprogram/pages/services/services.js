@@ -1,0 +1,2 @@
+const { request } = require('../../utils/request');
+Page({ data: { services: [], type: '' }, onShow() { this.load(); }, async load() { this.setData({ services: await request({ url: this.data.type ? `/api/services?type=${this.data.type}` : '/api/services', auth: false }) }); }, go(e) { wx.navigateTo({ url: `/pages/service-detail/service-detail?service_id=${e.currentTarget.dataset.id}` }); }, apply() { wx.navigateTo({ url: '/pages/merchant-apply/merchant-apply' }); } });

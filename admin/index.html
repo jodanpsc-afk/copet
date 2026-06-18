@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>伴宠 CoPet 管理后台</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero"><div><p>CoPet Admin</p><h1>伴宠管理后台一期</h1><span>用户 / 内容 / 举报 / 反馈 / 数据看板</span></div></section>
+    <section class="card login-card">
+      <input id="baseUrl" value="http://127.0.0.1:3000" placeholder="API 地址" />
+      <input id="username" value="admin" placeholder="管理员账号" />
+      <input id="password" value="copet-admin" type="password" placeholder="管理员密码" />
+      <button onclick="login()">登录后台</button>
+      <small>内测默认账号来自 ADMIN_USERNAME / ADMIN_PASSWORD；上线前必须改密码 hash、HTTPS 与限流。</small>
+    </section>
+    <section id="dashboard" class="grid"></section>
+    <section class="panel"><h2>待处理内容</h2><div id="contents"></div></section>
+    <section class="panel"><h2>举报处理</h2><div id="reports"></div></section>
+    <section class="panel"><h2>反馈管理</h2><div id="feedbacks"></div></section>
+    <section class="panel"><h2>审核日志</h2><div id="logs"></div></section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

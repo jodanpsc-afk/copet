@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="top"><view class="title">记录</view><button class="mini-action" bindtap="add">+</button></view>
+  <view class="tabs"><view class="tab active">全部</view><view class="tab">日记</view><view class="tab">健康</view><view class="tab">喂养</view><view class="tab">心情</view></view>
+  <view class="card"><view class="row"><image class="avatar" src="{{pet.avatar || '/images/copet-cat.svg'}}" /><view class="grow"><view>当前记录对象：{{pet.name || '未选择'}}</view><view class="muted">从首页、详情页进入时自动带入</view></view></view></view>
+  <block wx:if="{{timeline.length}}">
+    <view wx:for="{{timeline}}" wx:key="id" class="card">
+      <view class="row"><view class="icon">{{item.kind}}</view><view class="grow"><view style="font-weight:760">{{item.title}}</view><view class="muted">{{item.created_at}}</view></view></view>
+      <view style="margin-top:12rpx;line-height:1.6">{{item.text}}</view>
+      <view class="tag-row"><view class="tag green" wx:if="{{item.visibility}}">{{item.visibility}}</view></view>
+    </view>
+  </block>
+  <view wx:else class="empty"><view><view class="section-title">还没有记录</view><view class="muted">写一条成长日记或健康记录吧。</view></view></view>
+</view>

@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="top"><view><view class="muted">一起照顾它</view><view class="title">家庭协同</view></view><button class="mini-action" bindtap="createInvite">邀</button></view>
+  <view class="card" wx:if="{{invite}}"><view class="section-title">邀请链接</view><view class="muted">分享给家人，7 天内有效</view><view selectable="true">{{invite.path}}</view></view>
+  <view wx:for="{{members}}" wx:key="id" class="list-row">
+    <image class="avatar" src="{{item.avatar || '/images/copet-user-a.svg'}}" />
+    <view class="grow"><view>{{item.nickname || item.community_name || item.user_id}}</view><view class="muted">{{item.role}} · {{item.status}}</view></view>
+    <button wx:if="{{item.role !== 'owner'}}" class="mini-action" data-id="{{item.id}}" bindtap="remove">移</button>
+  </view>
+</view>

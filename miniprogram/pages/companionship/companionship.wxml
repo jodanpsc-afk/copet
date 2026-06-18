@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="top"><view><view class="muted">写下今天被它治愈的瞬间</view><view class="title">陪伴时光</view></view></view>
+  <view class="card" wx:if="{{pet}}">
+    <view class="section-title">{{pet.name}} 的陪伴记录</view>
+    <picker range="{{moods}}" bindchange="pickMood"><view class="picker">心情：{{form.mood}}</view></picker>
+    <textarea class="textarea" placeholder="今天它怎样陪伴了你？" value="{{form.content}}" data-field="content" bindinput="input" />
+    <view class="row"><button class="btn secondary" bindtap="upload">上传图片/视频</button><view class="tag {{form.visibility==='public'?'green':''}}" bindtap="toggleVisibility">{{form.visibility==='public'?'公开':'私密'}}</view></view>
+    <button class="btn" loading="{{submitting}}" bindtap="submit">发布陪伴时光</button>
+  </view>
+  <view class="empty" wx:else>请先在首页选择宠物</view>
+  <view class="section-head"><view class="section-title">最近陪伴</view></view>
+  <view wx:for="{{records}}" wx:key="id" class="card">
+    <view class="row"><view class="tag green">{{item.mood || '陪伴'}}</view><view class="muted">{{item.visibility==='public'?'公开':'私密'}} · {{item.created_at}}</view></view>
+    <view style="margin-top:16rpx">{{item.content}}</view>
+    <button class="btn ghost" data-id="{{item.id}}" bindtap="remove">删除</button>
+  </view>
+</view>

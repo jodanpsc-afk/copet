@@ -1,0 +1,1 @@
+<view class="container"><view class="top"><view class="title">我的发布</view></view><view wx:for="{{posts}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="go"><view class="section-title">{{item.channel}}</view><view>{{item.content}}</view><view class="muted">{{item.status}}</view></view><view wx:if="{{!posts.length}}" class="empty">暂无发布</view></view>

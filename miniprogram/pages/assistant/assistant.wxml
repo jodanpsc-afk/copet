@@ -1,0 +1,8 @@
+<view class="container" style="padding-bottom:150rpx">
+  <view class="top"><view><view class="muted">当前宠物：{{pet.name || '未选择'}} · {{pet.type || ''}}</view><view class="title">伴宠助手</view></view><view class="icon">↺</view></view>
+  <view class="tabs"><view wx:for="{{quick}}" wx:key="*this" class="tab" data-q="{{item}}" bindtap="useQuick">{{item}}</view></view>
+  <view class="bubble ai">养宠有疑问？我会结合 {{pet.name || '宠物'}} 的档案和记录给你建议。</view>
+  <view wx:for="{{messages}}" wx:key="index" class="bubble {{item.role === 'user' ? 'user' : 'ai'}}">{{item.content}}</view>
+  <view class="notice">医疗类回答固定展示安全边界，并支持失败重试与历史保存。</view>
+  <view class="composer"><input class="input" value="{{input}}" bindinput="onInput" placeholder="输入你的问题" /><button class="mini-action" loading="{{sending}}" bindtap="send">↗</button></view>
+</view>

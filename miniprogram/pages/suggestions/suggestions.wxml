@@ -1,0 +1,11 @@
+<view class="container">
+  <view class="top"><view><view class="muted">基于档案和记录</view><view class="title">AI 个性化建议</view></view><button class="mini-action" bindtap="generate">↻</button></view>
+  <view wx:if="{{!pet}}" class="empty">请先创建宠物档案</view>
+  <view wx:for="{{suggestions}}" wx:key="id" class="card">
+    <view class="section-title">{{item.title}}</view>
+    <view style="margin-top:12rpx">{{item.content}}</view>
+    <view wx:if="{{item.safety_note}}" class="notice">{{item.safety_note}}</view>
+    <view class="row"><button class="btn secondary" data-id="{{item.id}}" bindtap="dismiss">不感兴趣</button><button class="btn" data-id="{{item.id}}" bindtap="accept">设为提醒</button></view>
+  </view>
+  <view wx:if="{{pet && !suggestions.length}}" class="empty">暂无建议，点击右上角刷新生成。</view>
+</view>

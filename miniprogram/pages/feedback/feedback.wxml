@@ -1,0 +1,5 @@
+<view class="container">
+  <view class="label">反馈内容 *</view><textarea class="textarea" data-field="content" bindinput="onInput" placeholder="请描述你遇到的问题或建议" />
+  <view class="label">联系方式</view><input class="input" data-field="contact" bindinput="onInput" placeholder="手机号/微信，可选" />
+  <button class="btn" loading="{{saving}}" bindtap="submit">提交反馈</button>
+</view>

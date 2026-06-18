@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="top"><view class="title">伴宠 CoPet</view></view>
+  <view class="hero">
+    <view class="title">记录它的成长，珍藏你的陪伴。</view>
+    <view class="muted" style="margin-top:20rpx">你陪它长大，它伴你生活。创建宠物档案后，日记、提醒和 AI 建议都会围绕它展开。</view>
+    <button class="btn" loading="{{loading}}" bindtap="handleLogin">微信授权登录</button>
+  </view>
+  <view class="notice">
+    继续即代表你已阅读并同意
+    <text class="link" data-type="user" bindtap="openAgreement">《用户协议》</text>
+    <text class="link" data-type="privacy" bindtap="openAgreement">《隐私政策》</text>。
+  </view>
+  <view class="empty">
+    <view>
+      <view class="section-title">还没有宠物档案</view>
+      <view class="muted" style="margin-top:12rpx">首次路径保持轻量：登录后只需填写昵称和类型，也可以先跳过头像、品种和体重。</view>
+      <button class="btn secondary" bindtap="goPetForm">创建宠物档案</button>
+    </view>
+  </view>
+</view>

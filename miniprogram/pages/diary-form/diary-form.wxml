@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="label">关联宠物</view><view class="picker">{{pet.name || '当前宠物'}}</view>
+  <view class="label">记录类型</view><view class="tabs"><view class="tab active">日常</view><view class="tab">健康</view><view class="tab">心情</view><view class="tab">照片视频</view></view>
+  <view class="label">照片 / 视频</view><view class="quick-grid" bindtap="chooseMedia"><view class="quick">图<text>添加图片</text></view><view class="quick">▶<text>添加视频</text></view><view class="quick">↻<text>{{uploadText}}</text></view><view class="quick">{{media.length}}<text>已上传</text></view></view>
+  <view class="label">文字记录 *</view><textarea class="textarea" value="{{content}}" bindinput="onInput" placeholder="今天它趴在窗边晒太阳，睡得很安心..." />
+  <view class="two-col"><view><view class="label">心情</view><view class="picker">{{mood}}</view></view><view><view class="label">可见性</view><view class="picker" bindtap="toggleVisibility">{{visibility === 'private' ? '私密' : '公开'}}</view></view></view>
+  <view class="label">话题标签</view><view class="input">#陪伴时光 #日常记录</view>
+  <view class="notice">网络中断或退出前会保存本地草稿；公开发布才会同步进入社区。</view>
+  <view class="two-col"><button class="btn secondary" bindtap="saveDraft">存草稿</button><button class="btn" loading="{{saving}}" bindtap="submit">发布</button></view>
+</view>

@@ -1,0 +1,1816 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>伴宠 CoPet 小程序原型图</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --ink: #20211f;
+      --muted: #70756c;
+      --line: #e2ded3;
+      --surface: #fffdf8;
+      --surface-2: #f8f6ee;
+      --primary: #267a69;
+      --primary-2: #de8b4f;
+      --accent: #365d87;
+      --soft: #e7f3ee;
+      --warn: #fff0d9;
+      --danger: #b94a48;
+      --shadow: 0 18px 48px rgba(48, 43, 34, 0.12);
+      --radius: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(38,122,105,0.10), rgba(244,241,234,0) 360px),
+        var(--bg);
+      letter-spacing: 0;
+    }
+
+    .board {
+      max-width: 1690px;
+      margin: 0 auto;
+      padding: 34px 28px 56px;
+    }
+
+    .board-header {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 38px;
+      line-height: 1.18;
+      font-weight: 760;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      max-width: 880px;
+      color: #4e554c;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .chip {
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid rgba(38,122,105,0.18);
+      border-radius: 999px;
+      background: rgba(255,253,248,0.72);
+      color: #2e5e54;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 375px);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .screen-wrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .screen-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 34px;
+      color: #394039;
+      font-size: 13px;
+      font-weight: 760;
+    }
+
+    .screen-title span:last-child {
+      color: #7f7669;
+      font-weight: 650;
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .phone {
+      width: 375px;
+      height: 812px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #171816;
+      border-radius: 34px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .status {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      font-size: 12px;
+      font-weight: 760;
+      color: #20211f;
+    }
+
+    .status-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bar {
+      width: 16px;
+      height: 8px;
+      border-radius: 2px;
+      border: 1.5px solid #20211f;
+      position: relative;
+    }
+
+    .bar::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 2px;
+      width: 2px;
+      height: 3px;
+      background: #20211f;
+      border-radius: 1px;
+    }
+
+    .wechat-capsule {
+      position: absolute;
+      top: 45px;
+      right: 14px;
+      width: 86px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(32,33,31,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      background: rgba(255,255,255,0.72);
+      z-index: 20;
+    }
+
+    .dot-menu {
+      display: flex;
+      gap: 3px;
+    }
+
+    .dot-menu i,
+    .capsule-circle {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #20211f;
+      display: block;
+    }
+
+    .capsule-circle {
+      width: 16px;
+      height: 16px;
+      border: 1.6px solid #20211f;
+      background: transparent;
+    }
+
+    .top {
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+    }
+
+    .title {
+      max-width: 230px;
+      font-size: 20px;
+      line-height: 1.25;
+      font-weight: 780;
+    }
+
+    .title-sm {
+      font-size: 17px;
+      font-weight: 760;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--ink);
+      flex: 0 0 auto;
+    }
+
+    .icon-btn.primary {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .content {
+      height: calc(100% - 38px);
+      overflow: hidden;
+      padding: 0 16px 84px;
+    }
+
+    .content.no-tab {
+      padding-bottom: 24px;
+    }
+
+    .hero {
+      padding: 20px 18px 18px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #e8f3ed, #fff7e9);
+      border: 1px solid rgba(38,122,105,0.14);
+      min-height: 210px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -18px;
+      bottom: -26px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(222,139,79,0.18);
+    }
+
+    .hero h2 {
+      width: 230px;
+      font-size: 25px;
+      line-height: 1.25;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero p {
+      margin-top: 10px;
+      width: 250px;
+      color: #4f594f;
+      line-height: 1.55;
+      font-size: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pet-photo {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.86);
+      box-shadow: 0 8px 18px rgba(31,34,29,0.16);
+      background: #ddd;
+    }
+
+    .hero .pet-photo {
+      position: absolute;
+      right: 25px;
+      bottom: 24px;
+      width: 96px;
+      height: 96px;
+      z-index: 1;
+    }
+
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 760;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid rgba(38,122,105,0.32);
+    }
+
+    .btn.ghost {
+      background: var(--surface-2);
+      color: #3b403a;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .notice {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f7faf8;
+      border: 1px solid var(--line);
+      color: #596157;
+      line-height: 1.48;
+      font-size: 12px;
+    }
+
+    .section {
+      margin-top: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 32px;
+      margin-bottom: 8px;
+    }
+
+    .section-head h3 {
+      font-size: 16px;
+      font-weight: 790;
+    }
+
+    .link {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .card {
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 14px;
+      box-shadow: 0 8px 20px rgba(48, 43, 34, 0.06);
+    }
+
+    .pet-card {
+      padding: 16px;
+      background: linear-gradient(145deg, #ffffff, #eff8f3);
+    }
+
+    .pet-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .grow {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pet-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 20px;
+      font-weight: 820;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      min-height: 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: #4e554b;
+      font-size: 11px;
+      font-weight: 680;
+    }
+
+    .tag.green {
+      background: var(--soft);
+      color: #1e6d5c;
+    }
+
+    .tag.orange {
+      background: var(--warn);
+      color: #8b572c;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      min-height: 58px;
+      padding: 9px 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(38,122,105,0.12);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 820;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .todo {
+      display: grid;
+      gap: 8px;
+    }
+
+    .todo-item {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .todo-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--soft);
+      color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .todo-icon.orange {
+      background: var(--warn);
+      color: #9b6336;
+    }
+
+    .todo-title {
+      font-size: 14px;
+      font-weight: 760;
+    }
+
+    .mini-action {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      flex: 0 0 auto;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .quick {
+      min-height: 72px;
+      display: grid;
+      place-items: center;
+      gap: 6px;
+      padding: 10px 4px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: #3a403a;
+      font-size: 12px;
+      font-weight: 680;
+      text-align: center;
+    }
+
+    .quick i,
+    .nav i,
+    .icon-btn i,
+    .btn i,
+    .tag i,
+    .todo-icon i {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.1;
+    }
+
+    i[data-lucide] {
+      width: 18px;
+      height: 18px;
+      display: inline-grid;
+      place-items: center;
+      font-style: normal;
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 820;
+      flex: 0 0 auto;
+    }
+
+    i[data-lucide]::before {
+      content: "•";
+    }
+
+    i[data-lucide="smartphone"]::before { content: "▯"; }
+    i[data-lucide="paw-print"]::before { content: "宠"; font-size: 11px; }
+    i[data-lucide="shield-check"]::before { content: "✓"; }
+    i[data-lucide="shield-alert"]::before,
+    i[data-lucide="shield"]::before { content: "◇"; }
+    i[data-lucide="heart-pulse"]::before,
+    i[data-lucide="heart"]::before { content: "♡"; }
+    i[data-lucide="message-circle"]::before,
+    i[data-lucide="message-square-heart"]::before { content: "□"; }
+    i[data-lucide="plus"]::before,
+    i[data-lucide="alarm-plus"]::before,
+    i[data-lucide="user-plus"]::before,
+    i[data-lucide="image-plus"]::before { content: "+"; }
+    i[data-lucide="chevron-left"]::before { content: "‹"; }
+    i[data-lucide="chevron-right"]::before { content: "›"; }
+    i[data-lucide="chevron-down"]::before { content: "⌄"; }
+    i[data-lucide="chevrons-up-down"]::before { content: "⇅"; }
+    i[data-lucide="save"]::before { content: "S"; }
+    i[data-lucide="camera"]::before,
+    i[data-lucide="image"]::before { content: "▧"; }
+    i[data-lucide="calendar"]::before { content: "▣"; }
+    i[data-lucide="clock"]::before { content: "◷"; }
+    i[data-lucide="alert-circle"]::before,
+    i[data-lucide="circle-help"]::before { content: "!"; }
+    i[data-lucide="check"]::before,
+    i[data-lucide="check-circle-2"]::before { content: "✓"; }
+    i[data-lucide="bell"]::before { content: "⌁"; }
+    i[data-lucide="utensils"]::before { content: "食"; font-size: 11px; }
+    i[data-lucide="syringe"]::before { content: "苗"; font-size: 11px; }
+    i[data-lucide="bug-off"]::before { content: "虫"; font-size: 11px; }
+    i[data-lucide="more-horizontal"]::before { content: "…"; }
+    i[data-lucide="pen-line"]::before,
+    i[data-lucide="file-pen-line"]::before,
+    i[data-lucide="pencil"]::before { content: "✎"; }
+    i[data-lucide="bot"]::before { content: "AI"; font-size: 10px; }
+    i[data-lucide="home"]::before { content: "⌂"; }
+    i[data-lucide="book-open"]::before { content: "□"; }
+    i[data-lucide="users"]::before,
+    i[data-lucide="user"]::before { content: "○"; }
+    i[data-lucide="scale"]::before { content: "kg"; font-size: 9px; }
+    i[data-lucide="x"]::before { content: "×"; }
+    i[data-lucide="video"]::before { content: "▶"; }
+    i[data-lucide="lock"]::before { content: "▥"; }
+    i[data-lucide="wifi-off"]::before { content: "⌁"; }
+    i[data-lucide="send"]::before,
+    i[data-lucide="share-2"]::before { content: "↗"; }
+    i[data-lucide="repeat-2"]::before,
+    i[data-lucide="refresh-cw"]::before { content: "↻"; }
+    i[data-lucide="history"]::before { content: "↺"; }
+    i[data-lucide="pill"]::before { content: "药"; font-size: 11px; }
+    i[data-lucide="hospital"]::before { content: "医"; font-size: 11px; }
+    i[data-lucide="bookmark"]::before { content: "⌑"; }
+    i[data-lucide="settings"]::before { content: "⚙"; }
+    i[data-lucide="crown"]::before { content: "♕"; }
+    i[data-lucide="circle-dot"]::before { content: "●"; font-size: 11px; }
+
+    .quick i {
+      color: var(--primary);
+    }
+
+    .bottom-nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 72px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 7px 8px 10px;
+      background: rgba(255,253,248,0.96);
+      border-top: 1px solid var(--line);
+      z-index: 15;
+    }
+
+    .nav {
+      display: grid;
+      place-items: center;
+      gap: 2px;
+      color: #7b8078;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .nav.active {
+      color: var(--primary);
+    }
+
+    .form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      color: #555c54;
+      font-size: 12px;
+      font-weight: 740;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 0 12px;
+      color: #2e322f;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .textarea {
+      min-height: 110px;
+      align-items: flex-start;
+      padding-top: 12px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .upload {
+      min-height: 98px;
+      display: grid;
+      place-items: center;
+      gap: 5px;
+      border: 1.5px dashed #c9d1c8;
+      border-radius: 8px;
+      background: #faf9f4;
+      color: #657065;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 680;
+    }
+
+    .progress {
+      height: 6px;
+      border-radius: 999px;
+      background: #e5e0d6;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      width: 72%;
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+
+    .tab-pill {
+      min-height: 34px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: #62695f;
+      font-size: 12px;
+      font-weight: 730;
+      white-space: nowrap;
+    }
+
+    .tab-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+    }
+
+    .entry-marker {
+      width: 34px;
+      display: grid;
+      justify-items: center;
+      color: var(--primary);
+    }
+
+    .entry-marker::after {
+      content: "";
+      width: 1px;
+      height: 100%;
+      background: var(--line);
+      margin-top: 4px;
+    }
+
+    .entry-card {
+      padding: 12px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .entry-card img {
+      width: 100%;
+      height: 116px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 760;
+    }
+
+    .entry-text {
+      margin-top: 4px;
+      color: #50574f;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .chat {
+      height: 510px;
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .bubble {
+      max-width: 285px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .bubble.user {
+      justify-self: end;
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .bubble.ai {
+      justify-self: start;
+    }
+
+    .composer {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 84px;
+      display: grid;
+      grid-template-columns: 1fr 44px;
+      gap: 8px;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .media-grid img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .post {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .post img.cover {
+      width: 100%;
+      height: 168px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-body {
+      padding: 12px;
+    }
+
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ddd;
+      flex: 0 0 auto;
+    }
+
+    .list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .list-row {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .list-row i {
+      width: 18px;
+      height: 18px;
+      color: var(--primary);
+    }
+
+    .switch {
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: #d9dfd8;
+      padding: 3px;
+      margin-left: auto;
+    }
+
+    .switch.on {
+      background: var(--primary);
+    }
+
+    .switch::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      display: block;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+    }
+
+    .switch.on::after {
+      transform: translateX(18px);
+    }
+
+    .sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px 16px 22px;
+      border-radius: 20px 20px 0 0;
+      background: #fffdf8;
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -12px 28px rgba(45,42,37,0.14);
+      z-index: 30;
+    }
+
+    .sheet-handle {
+      width: 44px;
+      height: 4px;
+      border-radius: 999px;
+      margin: 0 auto 12px;
+      background: #d6d1c6;
+    }
+
+    .empty {
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px dashed #cbd1c8;
+      background: #fbfaf5;
+    }
+
+    .empty h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .empty p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .coverage {
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 8px;
+      background: rgba(255,253,248,0.86);
+      border: 1px solid var(--line);
+    }
+
+    .coverage h2 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .coverage-item {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: #3f463f;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 680;
+    }
+
+    .coverage-item i {
+      color: var(--primary);
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 1640px) {
+      .grid {
+        grid-template-columns: repeat(3, 375px);
+      }
+      .coverage-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 1230px) {
+      .board-header {
+        grid-template-columns: 1fr;
+      }
+      .meta {
+        justify-content: flex-start;
+      }
+      .grid {
+        grid-template-columns: repeat(2, 375px);
+      }
+      .coverage-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 840px) {
+      .board {
+        padding: 24px 14px 40px;
+      }
+      h1 {
+        font-size: 30px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .screen-wrap {
+        width: 375px;
+        max-width: 100%;
+      }
+      .phone {
+        max-width: 100%;
+      }
+      .coverage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header class="board-header">
+      <div>
+        <h1>伴宠 CoPet 小程序原型图</h1>
+        <p class="subtitle">依据《伴宠 CoPet 产品方案》和 PRD V1.0，聚焦一期 MVP 的“建档、记录、提醒、问答、陪伴”闭环。界面按微信小程序 375 × 812 视口绘制，包含 P0 必需页面、关键空状态、授权拦截、隐私与 AI 医疗安全边界。</p>
+      </div>
+      <div class="meta">
+        <span class="chip"><i data-lucide="smartphone"></i> 微信小程序</span>
+        <span class="chip"><i data-lucide="paw-print"></i> 人宠双向陪伴</span>
+        <span class="chip"><i data-lucide="shield-check"></i> PRD P0 覆盖</span>
+        <span class="chip"><i data-lucide="heart-pulse"></i> 健康与情绪并重</span>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="screen-wrap">
+        <div class="screen-title"><span>01 首次进入 / 登录授权</span><span>F-001、F-003、9.1</span></div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="status-icons">5G <span class="bar"></span></span></div>
+          <div class="wechat-capsule"><span class="dot-menu"><i></i><i></i><i></i></span><span class="capsule-circle"></span></div>
+          <div class="content no-tab">
+            <div class="top"><div class="title">伴宠 CoPet</div></div>
+            <section class="hero">
+              <h2>记录它的成长，珍藏你的陪伴。</h2>
+              <p>你陪它长大，它伴你生活。创建宠物档案后，日记、提醒和 AI 建议都会围绕它展开。</p>
+              <img class="pet-photo" src="assets/copet-cat.svg" alt="猫咪头像" />
+              <div class="btn-row">
+                <a class="btn" href="#"><i data-lucide="message-circle"></i>微信授权登录</a>
+              </div>
+            </section>
+            <section class="section">
+              <div class="notice">
+                <i data-lucide="shield-check"></i>
+                <span>继续即代表你已阅读并同意《用户协议》《隐私政策》。获取头像、昵称和手机号前会再次明确授权。</span>
+              </div>
+            </section>
+            <section class="section">
+              <div class="empty">
+                <div>
+                  <h3>还没有宠物档案</h3>
+                  <p>首次路径保持轻量：登录后只需填写昵称和类型，也可以先跳过头像、品种和体重。</p>
+                  <div class="btn-row" style="justify-content:center">
+                    <a class="btn secondary" href="#"><i data-lucide="plus"></i>创建宠物档案</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen-wrap">
+        <div class="screen-title"><span>02 创建宠物档案</span><span>F-003、F-004、F-028</span></div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="status-icons">5G <span class="bar"></span></span></div>
+          <div class="wechat-capsule"><span class="dot-menu"><i></i><i></i><i></i></span><span class="capsule-circle"></span></div>
+          <div class="content no-tab">
+            <div class="top">
+              <button class="icon-btn" aria-label="返回"><i data-lucide="chevron-left"></i></button>
+              <div class="title-sm">创建宠物档案</div>
+              <button class="icon-btn" aria-label="保存草稿"><i data-lucide="save"></i></button>
+            </div>
+            <section class="section card">
+              <div class="pet-row">
+                <div class="upload" style="width:92px;min-height:92px;flex:0 0 auto">
+                  <i data-lucide="camera"></i>
+                  <span>上传头像</span>
+                </div>
+                <div class="grow">
+                  <h3 style="font-size:18px">给它一个专属身份</h3>
+                  <p class="muted" style="margin-top:6px">必填：昵称、类型。出生日期和到家日可用于计算年龄与陪伴天数。</p>
+                </div>
+              </div>
+            </section>
+            <section class="section form">
+              <div class="field">
+                <label>宠物昵称 *</label>
+                <div class="input">可乐</div>
+              </div>
+              <div class="two-col">
+                <div class="field">
+                  <label>宠物类型 *</label>
+                  <div class="select">猫 <i data-lucide="chevron-down"></i></div>
+                </div>
+                <div class="field">
+                  <label>性别</label>
+                  <div class="select">未知 <i data-lucide="chevron-down"></i></div>
+                </div>
+              </div>
+              <div class="field">
+                <label>品种</label>
+                <div class="input">英短银渐层</div>
+              </div>
+              <div class="two-col">
+                <div class="field">
+                  <label>出生日期</label>
+                  <div class="select">2024-03-20 <i data-lucide="calendar"></i></div>
+                </div>
+                <div class="field">
+                  <label>到家日期</label>
+                  <div class="select">2024-06-01 <i data-lucide="calendar"></i></div>
+                </div>
+              </div>
+              <div class="field">
+                <label>当前体重</label>
+                <div class="input">4.2 kg</div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="notice">
+                <i data-lucide="alert-circle"></i>
+                <span>未来出生日期、无效日期和负数体重会被拦截并提示，避免档案数据影响提醒和 AI 建议。</span>
+              </div>
+            </section>
+            <div class="btn-row">
+              <a class="btn" style="width:100%" href="#"><i data-lucide="check"></i>完成创建</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen-wrap">
+        <div class="screen-title"><span>03 首页 / 今日待办</span><span>F-006、F-007、F-008、F-012</span></div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="status-icons">5G <span class="bar"></span></span></div>
+          <div class="wechat-capsule"><span class="dot-menu"><i></i><i></i><i></i></span><span class="capsule-circle"></span></div>
+          <div class="content">
+            <div class="top">
+              <div>
+                <p class="muted">今天也一起照顾好它</p>
+                <div class="title">伴宠</div>
+              </div>
+              <button class="icon-btn" aria-label="消息"><i data-lucide="bell"></i></button>
+            </div>
+            <section class="card pet-card">
+              <div class="pet-row">
+                <img class="pet-photo" src="assets/copet-cat.svg" alt="可乐头像" />
+                <div class="grow">
+                  <div class="pet-name">可乐 <i data-lucide="chevrons-up-down"></i></div>
+                  <p class="muted">2 岁 3 个月，已陪伴你 685 天</p>
+                  <div class="tag-row">
+                    <span class="tag green"><i data-lucide="check-circle-2"></i>今天有 2 项待办</span>
+                    <span class="tag orange">成年期</span>
+                  </div>
+                </div>
+              </div>
+              <div class="stats">
+                <div class="stat"><strong>685</strong><span>陪伴天数</span></div>
+                <div class="stat"><strong>4.2</strong><span>体重 kg</span></div>
+                <div class="stat"><strong>18</strong><span>成长记录</span></div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head"><h3>今日待办</h3><span class="link">全部提醒</span></div>
+              <div class="todo">
+                <div class="todo-item">
+                  <span class="todo-icon"><i data-lucide="utensils"></i></span>
+                  <div class="grow"><div class="todo-title">晚饭 45g</div><p class="muted">可乐 · 今天 18:30</p></div>
+                  <button class="mini-action" aria-label="完成"><i data-lucide="check"></i></button>
+                </div>
+                <div class="todo-item">
+                  <span class="todo-icon orange"><i data-lucide="syringe"></i></span>
+                  <div class="grow"><div class="todo-title">体外驱虫</div><p class="muted">可乐 · 可延期或修改</p></div>
+                  <button class="icon-btn" aria-label="更多"><i data-lucide="more-horizontal"></i></button>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="quick-grid">
+                <div class="quick"><i data-lucide="pen-line"></i>写日记</div>
+                <div class="quick"><i data-lucide="alarm-plus"></i>设提醒</div>
+                <div class="quick"><i data-lucide="bot"></i>问 AI</div>
+                <div class="quick"><i data-lucide="heart"></i>陪伴</div>
+              </div>
+            </section>
+            <section class="section card">
+              <p class="muted">陪伴时光</p>
+              <h3 style="font-size:15px;margin-top:4px">今天它趴在我身边睡了一下午，好像知道我有点累。</h3>
+            </section>
+          </div>
+          <nav class="bottom-nav">
+            <div class="nav active"><i data-lucide="home"></i>首页</div>
+            <div class="nav"><i data-lucide="book-open"></i>记录</div>
+            <div class="nav"><i data-lucide="bot"></i>助手</div>
+            <div class="nav"><i data-lucide="users"></i>社区</div>
+            <div class="nav"><i data-lucide="user"></i>我的</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="screen-wrap">
+        <div class="screen-title"><span>04 多宠切换 / 宠物详情</span><span>F-004、F-005、F-006</span></div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="status-icons">5G <span class="bar"></span></span></div>
+          <div class="wechat-capsule"><span class="dot-menu"><i></i><i></i><i></i></span><span class="capsule-circle"></span></div>
+          <div class="content">
+            <div class="top">
+              <button class="icon-btn" aria-label="返回"><i data-lucide="chevron-left"></i></button>
+              <div class="title-sm">宠物详情</div>
+              <button class="icon-btn" aria-label="编辑"><i data-lucide="pencil"></i></button>
+            </div>
+            <section class="card pet-card">
+              <div class="pet-row">
+                <img class="pet-photo" src="assets/copet-cat.svg" alt="可乐头像" />
+                <div class="grow">
+                  <div class="pet-name">可乐</div>
+                  <p class="muted">英短银渐层 · 成年期 · 4.2kg</p>
+                  <div class="tag-row">
+                    <span class="tag green">默认宠物</span>
+                    <span class="tag">年龄 2 岁 3 个月</span>
+                  </div>
+                </div>
+              </div>
+              <div class="quick-grid" style="margin-top:14px">
+                <div class="quick"><i data-lucide="pen-line"></i>写日记</div>
+                <div class="quick"><i data-lucide="scale"></i>记体重</div>
+                <div class="quick"><i data-lucide="alarm-plus"></i>设提醒</div>
+                <div class="quick"><i data-lucide="bot"></i>问 AI</div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head"><h3>最近动态</h3><span class="link">成长时间线</span></div>
+              <div class="list">
+                <div class="list-row">
+                  <i data-lucide="heart-pulse"></i>
+                  <div class="grow"><strong style="font-size:14px">体重记录</strong><p class="muted">今天 09:20 · 4.2kg</p></div>
+                </div>
+                <div class="list-row">
+                  <i data-lucide="image"></i>
+                  <div class="grow"><strong style="font-size:14px">成长日记</strong><p class="muted">昨天 · 晒太阳睡着了</p></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="sheet">
+            <div class="sheet-handle"></div>
+            <div class="section-head"><h3>切换宠物</h3><span class="link">新增</span></div>
+            <div class="list">
+              <div class="list-row">
+                <img class="avatar" src="assets/copet-cat.svg" alt="可乐" />
+                <div class="grow"><strong>可乐</strong><p class="muted">今天有 2 项待办</p></div>
+                <i data-lucide="check-circle-2"></i>
+              </div>
+              <div class="list-row">
+                <img class="avatar" src="assets/copet-dog.svg" alt="布丁" />
+                <div class="grow"><strong>布丁</strong><p class="muted">独立提醒和记录</p></div>
+                <i data-lucide="chevron-right"></i>
+              </div>
+            </div>
+          </div>
+          <nav class="bottom-nav">
+            <div class="nav active"><i data-lucide="home"></i>首页</div>
+            <div class="nav"><i data-lucide="book-open"></i>记录</div>
+            <div class="nav"><i data-lucide="bot"></i>助手</div>
+            <div class="nav"><i data-lucide="users"></i>社区</div>
+            <div class="nav"><i data-lucide="user"></i>我的</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="screen-wrap">
+        <div class="screen-title"><span>05 记录 / 成长时间线</span><span>F-008、F-009、F-010、F-011</span></div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="status-icons">5G <span class="bar"></span></span></div>
+          <div class="wechat-capsule"><span class="dot-menu"><i></i><i></i><i></i></span><span class="capsule-circle"></span></div>
+          <div class="content">
+            <div class="top">
+              <div class="title">记录</div>
+              <button class="icon-btn primary" aria-label="新增记录"><i data-lucide="plus"></i></button>
+            </div>
+            <div class="tabs">
+              <span class="tab-pill active">全部</span>
+              <span class="tab-pill">日记</span>
+              <span class="tab-pill">健康</span>
+              <span class="tab-pill">喂养</span>
+              <span class="tab-pill">心情</span>
+            </div>
+            <section class="card">
+              <div class="pet-row">
+                <img class="avatar" src="assets/copet-cat.svg" alt="可乐" />
+                <div class="grow">
+                  <strong>当前记录对象：可乐</strong>
+                  <p class="muted">从首页、详情页进入时自动带入</p>
+                </div>
+                <i data-lucide="chevron-down"></i>
+              </div>
+            </section>
+            <section class="section timeline">
+              <div class="entry">
+                <div class="entry-marker"><i data-lucide="circle-dot"></i></div>
+                <div class="entry-card">
+                  <div class="entry-head"><span>成长日记</span><span class="muted">今天</span></div>
+                  <p class="entry-text">晒太阳的时候睡着了，爪子还搭在窗台边。</p>
+                  <img src="assets/copet-cat-sun.svg" alt="猫咪晒太阳" />
+                  <div class="tag-row"><span class="tag green">私密</span><span class="tag">#日常记录</span></div>
+                </div>
+              </div>
+              <div class="entry">
+                <div class="entry-marker"><i data-lucide="circle-dot"></i></div>
+                <div class="entry-card">
+                  <div class="entry-head"><span>健康记录</span><span class="muted">昨天</span></div>
+                  <p class="entry-text">体重 4.2kg，食欲正常。下次体外驱虫已生成提醒。</p>
+                  <div class="tag-row"><span class="tag orange">驱虫</span><span class="tag">自动提醒</span></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <nav class="bottom-nav">
+            <div class="nav"><i data-lucide="home"></i>首页</div>
+            <div class="nav active"><i data-lucide="book-open"></i>记录</div>
+            <div class="nav"><i data-lucide="bot"></i>助手</div>
+            <div class="nav"><i data-lucide="users"></i>社区</div>
+            <div class="nav"><i data-lucide="user"></i>我的</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="screen-wrap">
+        <div class="screen-title"><span>06 发布日记 / 快速记录</span><span>F-008、F-009、F-017、F-028</span></div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="status-icons">5G <span class="bar"></span></span></div>
+          <div class="wechat-capsule"><span class="dot-menu"><i></i><i></i><i></i></span><span class="capsule-circle"></span></div>
+          <div class="content no-tab">
+            <div class="top">
+              <button class="icon-btn" aria-label="关闭"><i data-lucide="x"></i></button>
+              <div class="title-sm">写日记</div>
+              <button class="icon-btn" aria-label="草稿"><i data-lucide="file-pen-line"></i></button>
+            </div>
+            <section class="form">
+              <div class="field">
+                <label>关联宠物</label>
+                <div class="select">可乐 <span class="tag green">当前宠物</span></div>
+              </div>
+              <div class="field">
+                <label>记录类型</label>
+                <div class="tabs" style="margin:0">
+                  <span class="tab-pill active">日常</span>
+                  <span class="tab-pill">健康</span>
+                  <span class="tab-pill">心情</span>
+                  <span class="tab-pill">照片视频</span>
+                </div>
+              </div>
+              <div class="field">
+                <label>照片 / 视频</label>
+                <div class="media-grid">
+                  <img src="assets/copet-cat-sun.svg" alt="已上传照片" />
+                  <div class="upload"><i data-lucide="image-plus"></i><span>继续添加</span></div>
+                  <div class="upload"><i data-lucide="video"></i><span>添加视频</span></div>
+                </div>
+                <div class="progress"><span></span></div>
+              </div>
+              <div class="field">
+                <label>文字记录 *</label>
+                <div class="textarea">今天它趴在窗边晒太阳，睡得很安心。我也跟着慢了下来。</div>
+              </div>
+              <div class="two-col">
+                <div class="field">
+                  <label>心情</label>
+                  <div class="select">被治愈 <i data-lucide="chevron-down"></i></div>
+                </div>
+                <div class="field">
+                  <label>可见性</label>
+                  <div class="select">私密 <i data-lucide="lock"></i></div>
+                </div>
+              </div>
+              <div class="field">
+                <label>话题标签</label>
+                <div class="input">#陪伴时光 #日常记录</div>
+              </div>
+            </section>
+            <section class="section notice">
+              <i data-lucide="wifi-off"></i>
+              <span>网络中断或退出前会保存本地草稿；公开发布才会同步进入社区。</span>
+            </section>
+            <div class="btn-row">
+              <a class="btn secondary" style="width:38%" href="#">存草稿</a>
+              <a class="btn" style="width:62%" href="#"><i data-lucide="send"></i>发布</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen-wrap">
+        <div class="screen-title"><span>07 设置提醒</span><span>F-007、F-012、F-014、F-027</span></div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="status-icons">5G <span class="bar"></span></span></div>
+          <div class="wechat-capsule"><span class="dot-menu"><i></i><i></i><i></i></span><span class="capsule-circle"></span></div>
+          <div class="content no-tab">
+            <div class="top">
+              <button class="icon-btn" aria-label="返回"><i data-lucide="chevron-left"></i></button>
+              <div class="title-sm">设置提醒</div>
+              <button class="icon-btn" aria-label="帮助"><i data-lucide="circle-help"></i></button>
+            </div>
+            <section class="form">
+              <div class="field">
+                <label>提醒类型 *</label>
+                <div class="tabs" style="margin:0;flex-wrap:wrap">
+                  <span class="tab-pill active">喂食</span>
+                  <span class="tab-pill">饮水</span>
+                  <span class="tab-pill">疫苗</span>
+                  <span class="tab-pill">驱虫</span>
+                  <span class="tab-pill">洗澡</span>
+                  <span class="tab-pill">用药</span>
+                </div>
+              </div>
+              <div class="field">
+                <label>关联宠物</label>
+                <div class="select">可乐 <i data-lucide="chevron-down"></i></div>
+              </div>
+              <div class="two-col">
+                <div class="field">
+                  <label>提醒日期</label>
+                  <div class="select">今天 <i data-lucide="calendar"></i></div>
+                </div>
+                <div class="field">
+                  <label>提醒时间</label>
+                  <div class="select">18:30 <i data-lucide="clock"></i></div>
+                </div>
+              </div>
+              <div class="field">
+                <label>重复规则</label>
+                <div class="select">每天重复 <i data-lucide="repeat-2"></i></div>
+              </div>
+              <div class="field">
+                <label>备注</label>
+                <div class="input">晚饭 45g，观察食欲</div>
+              </div>
+            </section>
+            <section class="section card">
+              <div class="pet-row">
+                <span class="todo-icon"><i data-lucide="message-square-heart"></i></span>
+                <div class="grow">
+                  <strong>订阅消息授权</strong>
+                  <p class="muted">未授权时仍保存站内提醒，但不会收到微信订阅消息。</p>
+                </div>
+                <div class="switch on"></div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="notice">
+                <i data-lucide="refresh-cw"></i>
+                <span>周期提醒完成后会计算下一次时间；到期任务进入首页今日待办，可完成、延期、跳过或修改。</span>
+              </div>
+            </section>
+            <div class="btn-row">
+              <a class="btn" style="width:100%" href="#"><i data-lucide="check"></i>保存提醒</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen-wrap">
+        <div class="screen-title"><span>08 AI 养宠助手</span><span>F-015、F-016、11.2</span></div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="status-icons">5G <span class="bar"></span></span></div>
+          <div class="wechat-capsule"><span class="dot-menu"><i></i><i></i><i></i></span><span class="capsule-circle"></span></div>
+          <div class="content">
+            <div class="top">
+              <div>
+                <p class="muted">当前宠物：可乐 · 猫 · 2 岁</p>
+                <div class="title">伴宠助手</div>
+              </div>
+              <button class="icon-btn" aria-label="历史问答"><i data-lucide="history"></i></button>
+            </div>
+            <div class="tabs">
+              <span class="tab-pill active">不吃饭怎么办</span>
+              <span class="tab-pill">何时驱虫</span>
+              <span class="tab-pill">能不能吃</span>
+            </div>
+            <section class="chat">
+              <div class="bubble ai">养宠有疑问？我会结合可乐的档案和记录给你建议。</div>
+              <div class="bubble user">可乐今天吃得很少，还一直躲起来，怎么办？</div>
+              <div class="bubble ai">
+                先观察精神、饮水、排便和是否呕吐。如果持续拒食超过 24 小时，或出现频繁呕吐、呼吸异常、明显疼痛，请及时就医。AI 建议不能替代专业兽医诊断。
+              </div>
+              <div class="notice">
+                <i data-lucide="shield-alert"></i>
+                <span>医疗类回答固定展示安全边界，并支持失败重试与历史保存。</span>
+              </div>
+            </section>
+            <div class="composer">
+              <div class="input">输入你的问题</div>
+              <button class="icon-btn primary" aria-label="发送"><i data-lucide="send"></i></button>
+            </div>
+          </div>
+          <nav class="bottom-nav">
+            <div class="nav"><i data-lucide="home"></i>首页</div>
+            <div class="nav"><i data-lucide="book-open"></i>记录</div>
+            <div class="nav active"><i data-lucide="bot"></i>助手</div>
+            <div class="nav"><i data-lucide="users"></i>社区</div>
+            <div class="nav"><i data-lucide="user"></i>我的</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="screen-wrap">
+        <div class="screen-title"><span>09 健康记录 / 基础项</span><span>F-011、F-013、F-014</span></div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="status-icons">5G <span class="bar"></span></span></div>
+          <div class="wechat-capsule"><span class="dot-menu"><i></i><i></i><i></i></span><span class="capsule-circle"></span></div>
+          <div class="content no-tab">
+            <div class="top">
+              <button class="icon-btn" aria-label="返回"><i data-lucide="chevron-left"></i></button>
+              <div class="title-sm">健康记录</div>
+              <button class="icon-btn primary" aria-label="新增"><i data-lucide="plus"></i></button>
+            </div>
+            <section class="card">
+              <div class="pet-row">
+                <span class="todo-icon"><i data-lucide="heart-pulse"></i></span>
+                <div class="grow"><strong>可乐的健康概览</strong><p class="muted">基础项覆盖体重、疫苗、驱虫，与提醒闭环。</p></div>
+              </div>
+              <div class="stats">
+                <div class="stat"><strong>4.2</strong><span>当前 kg</span></div>
+                <div class="stat"><strong>32</strong><span>距下次驱虫</span></div>
+                <div class="stat"><strong>1</strong><span>待复查</span></div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="quick-grid">
+                <div class="quick"><i data-lucide="scale"></i>体重</div>
+                <div class="quick"><i data-lucide="syringe"></i>疫苗</div>
+                <div class="quick"><i data-lucide="bug-off"></i>驱虫</div>
+                <div class="quick"><i data-lucide="pill"></i>用药</div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head"><h3>最近健康记录</h3><span class="link">筛选</span></div>
+              <div class="list">
+                <div class="list-row">
+                  <i data-lucide="scale"></i>
+                  <div class="grow"><strong>体重 4.2kg</strong><p class="muted">今天 09:20 · 单位清晰，支持小数</p></div>
+                </div>
+                <div class="list-row">
+                  <i data-lucide="bug-off"></i>
+                  <div class="grow"><strong>体外驱虫</strong><p class="muted">2026-06-01 · 已生成下次提醒</p></div>
+                </div>
+                <div class="list-row">
+                  <i data-lucide="hospital"></i>
+                  <div class="grow"><strong>就医记录</strong><p class="muted">咳嗽复查 · 附 2 张图片</p></div>
+                </div>
+              </div>
+            </section>
+            <section class="section notice">
+              <i data-lucide="lock"></i>
+              <span>健康记录默认仅本人和授权家庭成员可见，未授权用户不可访问。</span>
+            </section>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen-wrap">
+        <div class="screen-title"><span>10 社区 / 公开内容</span><span>F-020、F-021、F-022</span></div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="status-icons">5G <span class="bar"></span></span></div>
+          <div class="wechat-capsule"><span class="dot-menu"><i></i><i></i><i></i></span><span class="capsule-circle"></span></div>
+          <div class="content">
+            <div class="top">
+              <div>
+                <p class="muted">和更多养宠人</p>
+                <div class="title">社区</div>
+              </div>
+              <button class="icon-btn primary" aria-label="发布"><i data-lucide="plus"></i></button>
+            </div>
+            <div class="tabs">
+              <span class="tab-pill active">晒宠日常</span>
+              <span class="tab-pill">新手求助</span>
+              <span class="tab-pill">健康护理</span>
+              <span class="tab-pill">治愈故事</span>
+            </div>
+            <article class="card post">
+              <img class="cover" src="assets/copet-community.svg" alt="宠物日常" />
+              <div class="post-body">
+                <div class="avatar-row">
+                  <img class="avatar" src="assets/copet-user-b.svg" alt="用户头像" />
+                  <div class="grow"><strong>布丁一家</strong><p class="muted">公开日记同步 · 2 小时前</p></div>
+                  <button class="btn secondary" style="min-height:34px;font-size:12px">关注</button>
+                </div>
+                <p class="entry-text" style="font-size:13px">下班开门的一瞬间，它总是第一个冲过来。</p>
+                <div class="tag-row">
+                  <span class="tag">#晒宠日常</span>
+                  <span class="tag green">已审核</span>
+                </div>
+                <div class="btn-row" style="margin-top:10px">
+                  <a class="btn ghost" style="flex:1" href="#"><i data-lucide="heart"></i>128</a>
+                  <a class="btn ghost" style="flex:1" href="#"><i data-lucide="message-circle"></i>24</a>
+                  <a class="btn ghost" style="flex:1" href="#"><i data-lucide="bookmark"></i>收藏</a>
+                </div>
+              </div>
+            </article>
+            <section class="section notice">
+              <i data-lucide="shield-check"></i>
+              <span>仅公开日记进入社区；私密日记不会出现在公开流。发帖支持举报和审核下架。</span>
+            </section>
+          </div>
+          <nav class="bottom-nav">
+            <div class="nav"><i data-lucide="home"></i>首页</div>
+            <div class="nav"><i data-lucide="book-open"></i>记录</div>
+            <div class="nav"><i data-lucide="bot"></i>助手</div>
+            <div class="nav active"><i data-lucide="users"></i>社区</div>
+            <div class="nav"><i data-lucide="user"></i>我的</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="screen-wrap">
+        <div class="screen-title"><span>11 我的 / 设置 / 隐私</span><span>F-002、F-026、F-025</span></div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="status-icons">5G <span class="bar"></span></span></div>
+          <div class="wechat-capsule"><span class="dot-menu"><i></i><i></i><i></i></span><span class="capsule-circle"></span></div>
+          <div class="content">
+            <div class="top">
+              <div class="title">我的</div>
+              <button class="icon-btn" aria-label="设置"><i data-lucide="settings"></i></button>
+            </div>
+            <section class="card">
+              <div class="pet-row">
+                <img class="pet-photo" style="width:64px;height:64px" src="assets/copet-user-a.svg" alt="用户头像" />
+                <div class="grow">
+                  <div class="pet-name" style="font-size:18px">小周</div>
+                  <p class="muted">手机号 138****5621 · 新手养宠人</p>
+                  <div class="tag-row"><span class="tag green">已登录</span><span class="tag">社区展示名：可乐铲屎官</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="section list">
+              <div class="list-row"><i data-lucide="paw-print"></i><div class="grow"><strong>宠物档案</strong><p class="muted">多宠管理、默认宠物、归档删除</p></div><i data-lucide="chevron-right"></i></div>
+              <div class="list-row"><i data-lucide="users"></i><div class="grow"><strong>家庭成员</strong><p class="muted">邀请共同照顾可乐</p></div><i data-lucide="chevron-right"></i></div>
+              <div class="list-row"><i data-lucide="crown"></i><div class="grow"><strong>会员权益</strong><p class="muted">高级 AI、云相册、陪伴报告</p></div><i data-lucide="chevron-right"></i></div>
+              <div class="list-row"><i data-lucide="bookmark"></i><div class="grow"><strong>我的收藏 / 发布</strong><p class="muted">社区内容与公开日记</p></div><i data-lucide="chevron-right"></i></div>
+            </section>
+            <section class="section card">
+              <div class="section-head"><h3>隐私设置</h3><span class="link">协议隐私</span></div>
+              <div class="list">
+                <div class="list-row"><div class="grow"><strong>日记默认私密</strong><p class="muted">新建日记初始为私密</p></div><div class="switch on"></div></div>
+                <div class="list-row"><div class="grow"><strong>允许被关注</strong><p class="muted">社区关系链开关</p></div><div class="switch on"></div></div>
+                <div class="list-row"><div class="grow"><strong>展示同城</strong><p class="muted">默认关闭，需明确开启</p></div><div class="switch"></div></div>
+              </div>
+            </section>
+          </div>
+          <nav class="bottom-nav">
+            <div class="nav"><i data-lucide="home"></i>首页</div>
+            <div class="nav"><i data-lucide="book-open"></i>记录</div>
+            <div class="nav"><i data-lucide="bot"></i>助手</div>
+            <div class="nav"><i data-lucide="users"></i>社区</div>
+            <div class="nav active"><i data-lucide="user"></i>我的</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="screen-wrap">
+        <div class="screen-title"><span>12 家庭协同 / 成员权限</span><span>F-023、7、9.5</span></div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><span class="status-icons">5G <span class="bar"></span></span></div>
+          <div class="wechat-capsule"><span class="dot-menu"><i></i><i></i><i></i></span><span class="capsule-circle"></span></div>
+          <div class="content no-tab">
+            <div class="top">
+              <button class="icon-btn" aria-label="返回"><i data-lucide="chevron-left"></i></button>
+              <div class="title-sm">家庭协同</div>
+              <button class="icon-btn primary" aria-label="邀请"><i data-lucide="user-plus"></i></button>
+            </div>
+            <section class="card pet-card">
+              <div class="pet-row">
+                <img class="pet-photo" src="assets/copet-cat.svg" alt="可乐头像" />
+                <div class="grow">
+                  <div class="pet-name">可乐</div>
+                  <p class="muted">共享档案、提醒和成长记录</p>
+                  <div class="tag-row"><span class="tag green">创建者：小周</span><span class="tag">2 位成员</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head"><h3>成员与权限</h3><span class="link">邀请说明</span></div>
+              <div class="list">
+                <div class="list-row">
+                  <img class="avatar" src="assets/copet-user-a.svg" alt="成员头像" />
+                  <div class="grow"><strong>小周</strong><p class="muted">创建者 · 可管理档案和成员</p></div>
+                  <span class="tag green">Owner</span>
+                </div>
+                <div class="list-row">
+                  <img class="avatar" src="assets/copet-user-b.svg" alt="成员头像" />
+                  <div class="grow"><strong>阿林</strong><p class="muted">家庭成员 · 可完成提醒和记录</p></div>
+                  <i data-lucide="chevron-right"></i>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head"><h3>今日分工</h3><span class="link">查看日志</span></div>
+              <div class="todo">
+                <div class="todo-item">
+                  <span class="todo-icon"><i data-lucide="utensils"></i></span>
+                  <div class="grow"><div class="todo-title">晚饭 45g</div><p class="muted">负责人：阿林 · 18:30</p></div>
+                  <button class="mini-action" aria-label="完成"><i data-lucide="check"></i></button>
+                </div>
+                <div class="todo-item">
+                  <span class="todo-icon orange"><i data-lucide="bug-off"></i></span>
+                  <div class="grow"><div class="todo-title">体外驱虫</div><p class="muted">负责人：小周 · 完成后记录完成人</p></div>
+                  <button class="icon-btn" aria-label="更多"><i data-lucide="more-horizontal"></i></button>
+                </div>
+              </div>
+            </section>
+            <section class="section notice">
+              <i data-lucide="shield"></i>
+              <span>邀请链接只加入对应宠物；成员被移除后不能继续访问共享数据。</span>
+            </section>
+            <div class="btn-row">
+              <a class="btn" style="width:100%" href="#"><i data-lucide="share-2"></i>通过微信邀请成员</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="coverage">
+      <h2>PRD 覆盖核对</h2>
+      <div class="coverage-grid">
+        <div class="coverage-item"><i data-lucide="check-circle-2"></i>F-001 登录授权：首次进入、登录拦截、协议隐私提示</div>
+        <div class="coverage-item"><i data-lucide="check-circle-2"></i>F-003/F-004 档案与多宠：轻量建档、切换、默认宠物</div>
+        <div class="coverage-item"><i data-lucide="check-circle-2"></i>F-006/F-007 首页：宠物卡片、陪伴天数、今日待办</div>
+        <div class="coverage-item"><i data-lucide="check-circle-2"></i>F-008/F-009/F-010 记录：快捷记录、发布日记、时间线</div>
+        <div class="coverage-item"><i data-lucide="check-circle-2"></i>F-011/F-012/F-014 健康与提醒：基础记录、周期提醒、订阅授权</div>
+        <div class="coverage-item"><i data-lucide="check-circle-2"></i>F-015/F-016 AI：宠物上下文、快捷问题、医疗安全边界</div>
+        <div class="coverage-item"><i data-lucide="check-circle-2"></i>F-020/F-021 社区：公开内容流、互动、私密隔离</div>
+        <div class="coverage-item"><i data-lucide="check-circle-2"></i>F-002/F-023/F-026：我的、隐私、家庭协同入口</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

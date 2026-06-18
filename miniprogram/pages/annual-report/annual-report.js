@@ -1,0 +1,3 @@
+const { request } = require('../../utils/request');
+const { requireLogin } = require('../../utils/auth');
+Page({ data: { report: null, year: new Date().getFullYear() }, onShow() { if (requireLogin('/pages/annual-report/annual-report')) this.load(); }, async load() { const pet = wx.getStorageSync('currentPet'); const q = pet ? `?pet_id=${pet.id}` : ''; this.setData({ report: await request({ url: `/api/annual-reports/${this.data.year}${q}` }) }); }, async shareToken() { await request({ url: `/api/annual-reports/${this.data.year}/share-token`, method: 'POST', data: { privacy_confirmed: true } }); wx.showToast({ title: '分享卡已生成' }); } });

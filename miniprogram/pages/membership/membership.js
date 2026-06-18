@@ -1,0 +1,2 @@
+const { request } = require('../../utils/request');
+Page({ data: { status: null, plans: [] }, onShow() { this.load(); }, async load() { this.setData({ status: await request({ url: '/api/membership/status' }), plans: await request({ url: '/api/membership/plans', auth: false }) }); }, async buy(e) { const order = await request({ url: '/api/orders', method: 'POST', data: { plan: e.currentTarget.dataset.plan } }); await request({ url: `/api/orders/${order.id}/pay/mock`, method: 'POST' }); wx.showToast({ title: '已开通模拟会员' }); this.load(); } });

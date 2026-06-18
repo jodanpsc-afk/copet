@@ -1,0 +1,11 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">隐私设置</view>
+    <view class="list-row"><view class="grow"><view>日记默认私密</view><view class="muted">影响新建日记初始状态</view></view><view class="switch on"></view></view>
+    <view class="list-row" data-key="allow_follow" bindtap="toggle"><view class="grow"><view>允许被关注</view></view><view class="switch {{user.privacy.allow_follow?'on':''}}"></view></view>
+    <view class="list-row" data-key="show_same_city" bindtap="toggle"><view class="grow"><view>展示同城</view><view class="muted">默认关闭，需明确开启</view></view><view class="switch {{user.privacy.show_same_city?'on':''}}"></view></view>
+  </view>
+  <view class="list-row" data-type="user" bindtap="open">用户协议</view>
+  <view class="list-row" data-type="privacy" bindtap="open">隐私政策</view>
+  <view class="list-row" data-type="ai" bindtap="open">AI 免责声明</view>
+</view>

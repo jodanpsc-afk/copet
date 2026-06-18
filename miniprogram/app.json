@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/record/record",
+    "pages/assistant/assistant",
+    "pages/community/community",
+    "pages/mine/mine",
+    "pages/login/login",
+    "pages/pet-form/pet-form",
+    "pages/pet-detail/pet-detail",
+    "pages/diary-form/diary-form",
+    "pages/reminder-form/reminder-form",
+    "pages/health/health",
+    "pages/settings/settings",
+    "pages/feedback/feedback",
+    "pages/agreement/agreement",
+    "pages/companionship/companionship",
+    "pages/anniversary/anniversary",
+    "pages/health-trend/health-trend",
+    "pages/suggestions/suggestions",
+    "pages/family/family",
+    "pages/invite-accept/invite-accept",
+    "pages/community-post/community-post",
+    "pages/community-detail/community-detail",
+    "pages/messages/messages",
+    "pages/my-posts/my-posts",
+    "pages/my-favorites/my-favorites",
+    "pages/annual-report/annual-report",
+    "pages/services/services",
+    "pages/service-detail/service-detail",
+    "pages/merchant-apply/merchant-apply",
+    "pages/membership/membership"
+  ],
+  "window": {
+    "navigationBarTitleText": "伴宠 CoPet",
+    "navigationBarBackgroundColor": "#fffdf8",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f1ea"
+  },
+  "tabBar": {
+    "color": "#7b8078",
+    "selectedColor": "#267a69",
+    "backgroundColor": "#fffdf8",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/record/record", "text": "记录" },
+      { "pagePath": "pages/assistant/assistant", "text": "助手" },
+      { "pagePath": "pages/community/community", "text": "社区" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

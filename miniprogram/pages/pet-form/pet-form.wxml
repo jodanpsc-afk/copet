@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="card">
+    <view class="row">
+      <view class="empty" style="width:160rpx;min-height:160rpx;padding:0" bindtap="chooseAvatar">{{avatar ? '已上传' : '上传头像'}}</view>
+      <view class="grow"><view class="section-title">给它一个专属身份</view><view class="muted">必填：昵称、类型。出生日期和到家日可用于计算年龄与陪伴天数。</view></view>
+    </view>
+  </view>
+  <view class="label">宠物昵称 *</view><input class="input" value="{{name}}" data-field="name" bindinput="onInput" placeholder="例如：可乐" />
+  <view class="two-col">
+    <view><view class="label">宠物类型 *</view><picker range="{{types}}" bindchange="onType"><view class="picker">{{type}}</view></picker></view>
+    <view><view class="label">性别</view><picker range="{{genders}}" bindchange="onGender"><view class="picker">{{gender}}</view></picker></view>
+  </view>
+  <view class="label">品种</view><input class="input" value="{{breed}}" data-field="breed" bindinput="onInput" placeholder="可选" />
+  <view class="two-col">
+    <view><view class="label">出生日期</view><picker mode="date" data-field="birth_date" bindchange="onDate"><view class="picker">{{birth_date || '选择日期'}}</view></picker></view>
+    <view><view class="label">到家日期</view><picker mode="date" data-field="home_date" bindchange="onDate"><view class="picker">{{home_date || '选择日期'}}</view></picker></view>
+  </view>
+  <view class="label">当前体重 kg</view><input class="input" type="digit" value="{{weight}}" data-field="weight" bindinput="onInput" placeholder="例如：4.2" />
+  <view class="notice">未来出生日期、无效日期和负数体重会被拦截并提示，避免档案数据影响提醒和 AI 建议。</view>
+  <button class="btn" loading="{{saving}}" bindtap="submit">完成创建</button>
+</view>

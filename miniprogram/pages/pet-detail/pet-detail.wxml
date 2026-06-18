@@ -1,0 +1,12 @@
+<view class="container" wx:if="{{detail}}">
+  <view class="card">
+    <view class="row">
+      <image class="avatar-lg" src="{{detail.pet.avatar || '/images/copet-cat.svg'}}" />
+      <view class="grow"><view class="title">{{detail.pet.name}}</view><view class="muted">{{detail.pet.breed || detail.pet.type}} · {{detail.pet.growth_stage}} · {{detail.pet.weight || '-'}}kg</view><view class="tag-row"><view class="tag green" wx:if="{{detail.pet.is_default}}">默认宠物</view><view class="tag">年龄 {{detail.pet.age_text}}</view></view></view>
+    </view>
+    <view class="quick-grid" style="margin-top:24rpx"><view class="quick" bindtap="goDiary">✎<text>写日记</text></view><view class="quick" bindtap="goHealth">kg<text>记体重</text></view><view class="quick" bindtap="goReminder">+<text>设提醒</text></view><view class="quick" bindtap="goAI">AI<text>问 AI</text></view></view>
+  </view>
+  <view class="section-head"><view class="section-title">最近动态</view><view class="link">成长时间线</view></view>
+  <view class="list-row"><view class="icon">♡</view><view class="grow"><view>健康记录</view><view class="muted">{{detail.latest_health_record.remark || '暂无健康记录'}}</view></view></view>
+  <view class="list-row"><view class="icon">图</view><view class="grow"><view>成长日记</view><view class="muted">{{detail.latest_diary.content || '暂无日记'}}</view></view></view>
+</view>

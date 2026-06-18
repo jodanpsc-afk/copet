@@ -1,0 +1,1 @@
+<view class="container"><view class="top"><view class="title">我的收藏</view></view><view wx:for="{{posts}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="go"><view class="section-title">{{item.channel}}</view><view>{{item.content}}</view></view><view wx:if="{{!posts.length}}" class="empty">暂无收藏</view></view>

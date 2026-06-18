@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" role="img" aria-label="pets together">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#e7f3ee"/>
+      <stop offset=".55" stop-color="#fff7e6"/>
+      <stop offset="1" stop-color="#e6edf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="520" height="340" fill="url(#bg)"/>
+  <circle cx="98" cy="86" r="42" fill="#f0bc66" opacity=".52"/>
+  <path d="M98 240c10-67 64-112 138-112 79 0 132 51 139 119 4 38-57 69-139 69-88 0-144-33-138-76Z" fill="#d7bea1"/>
+  <path d="M137 166 149 98l55 50c16-5 35-8 55-8 17 0 34 2 49 7l52-49 12 67" fill="#d7bea1"/>
+  <circle cx="220" cy="214" r="11" fill="#24302c"/>
+  <circle cx="314" cy="214" r="11" fill="#24302c"/>
+  <path d="M266 237c12 0 21 5 21 12s-9 12-21 12-21-5-21-12 9-12 21-12Z" fill="#805746"/>
+  <path d="M329 296c25-70 57-100 99-92 45 9 69 48 62 93" fill="#c7955c"/>
+  <circle cx="423" cy="212" r="50" fill="#f3dfc4"/>
+  <circle cx="405" cy="213" r="7" fill="#272d2a"/>
+  <circle cx="443" cy="213" r="7" fill="#272d2a"/>
+  <path d="M424 227c8 0 14 4 14 9s-6 10-14 10-14-5-14-10 6-9 14-9Z" fill="#684b3c"/>
+</svg>

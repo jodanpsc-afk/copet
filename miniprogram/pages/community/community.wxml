@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="top"><view><view class="muted">和更多养宠人</view><view class="title">社区</view></view><view class="icon" bindtap="goPost">+</view></view>
+  <view class="tabs"><view wx:for="{{channels}}" wx:key="*this" data-channel="{{item}}" bindtap="setChannel" class="tab {{channel===item?'active':''}}">{{item}}</view></view>
+  <view wx:for="{{posts}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="goDetail">
+    <view class="row"><image class="avatar" src="{{item.author.avatar || '/images/copet-user-b.svg'}}" /><view class="grow"><view>{{item.author.nickname}}</view><view class="muted">{{item.channel}} · {{item.status==='pending'?'审核中':'已发布'}}</view></view></view>
+    <view style="margin-top:18rpx">{{item.content}}</view>
+    <view class="tag-row"><view class="tag green">赞 {{item.like_count}}</view><view class="tag">评 {{item.comment_count}}</view><view class="tag">藏 {{item.favorite_count}}</view></view>
+  </view>
+  <view wx:if="{{!posts.length}}" class="empty">暂无社区内容，发布第一条晒宠日常吧。</view>
+</view>

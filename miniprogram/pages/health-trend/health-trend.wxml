@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="top"><view><view class="muted">体重、饮食、症状和就医统计</view><view class="title">健康趋势</view></view></view>
+  <view class="tabs"><view wx:for="{{ranges}}" wx:key="*this" data-range="{{item}}" bindtap="setRange" class="tab {{range===item?'active':''}}">{{item}}</view></view>
+  <view class="card" wx:if="{{trend}}">
+    <view class="section-title">体重趋势</view>
+    <view class="chart-bars" wx:if="{{trend.weight_points.length}}"><view wx:for="{{trend.weight_points}}" wx:key="record_id" class="bar-wrap"><view class="bar" style="height:{{item.height}}rpx"></view><view class="muted">{{item.weight}}kg</view></view></view>
+    <view class="empty" wx:else>暂无体重数据</view>
+  </view>
+  <view class="stats" wx:if="{{trend}}">
+    <view class="stat"><view class="num">{{trend.feeding_points.length}}</view><view class="muted">饮食天数</view></view>
+    <view class="stat"><view class="num">{{trend.medical_count}}</view><view class="muted">就医</view></view>
+    <view class="stat"><view class="num">{{trend.symptom_count}}</view><view class="muted">症状</view></view>
+  </view>
+</view>

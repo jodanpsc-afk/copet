@@ -1,0 +1,12 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "CoPet-P0",
+  "description": "伴宠 CoPet P0 MVP",
+  "appid": "touristappid",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true
+  },
+  "compileType": "miniprogram"
+}

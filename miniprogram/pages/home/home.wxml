@@ -1,0 +1,59 @@
+<view class="container">
+  <view class="top">
+    <view><view class="muted">今天也一起照顾好它</view><view class="title">伴宠</view></view>
+    <view class="icon">铃</view>
+  </view>
+
+  <block wx:if="{{home.user_state === 'empty_pet'}}">
+    <view class="empty">
+      <view>
+        <view class="section-title">先为它创建一份档案</view>
+        <view class="muted" style="margin-top:12rpx">档案会成为日记、提醒和 AI 建议的上下文。</view>
+        <button class="btn" bindtap="goPetForm">创建宠物档案</button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card" bindtap="goPetDetail">
+      <view class="row">
+        <image class="avatar" src="{{home.current_pet.avatar || '/images/copet-cat.svg'}}" />
+        <view class="grow">
+          <view class="title" style="font-size:40rpx">{{home.current_pet.name}} ⇅</view>
+          <view class="muted">{{home.current_pet.age_text}}，已陪伴你 {{home.current_pet.companionship_days || 0}} 天</view>
+          <view class="tag-row"><view class="tag green">今天有 {{home.today_todos.length}} 项待办</view><view class="tag orange">{{home.current_pet.growth_stage}}</view></view>
+        </view>
+      </view>
+      <view class="stats">
+        <view class="stat"><view class="num">{{home.current_pet.companionship_days || 0}}</view><view class="muted">陪伴天数</view></view>
+        <view class="stat"><view class="num">{{home.current_pet.weight || '-'}}</view><view class="muted">体重 kg</view></view>
+        <view class="stat"><view class="num">{{home.latest_timeline.length}}</view><view class="muted">最近记录</view></view>
+      </view>
+    </view>
+
+    <view class="section-head"><view class="section-title">今日待办</view><view class="link" bindtap="goReminder">全部提醒</view></view>
+    <block wx:if="{{home.today_todos.length}}">
+      <view wx:for="{{home.today_todos}}" wx:key="id" class="todo-item">
+        <view class="icon {{item.type === '驱虫' || item.type === '疫苗' ? 'orange' : ''}}">{{item.type}}</view>
+        <view class="grow"><view style="font-weight:760">{{item.title}}</view><view class="muted">{{item.pet_name}} · {{item.due_time}}</view></view>
+        <button class="mini-action" data-id="{{item.id}}" bindtap="completeTodo">✓</button>
+      </view>
+    </block>
+    <view wx:else class="empty"><view><view class="section-title">今天没有待办</view><view class="muted">写一条日记，记录今天被它治愈的瞬间。</view></view></view>
+
+    <view class="quick-grid" style="margin-top:24rpx">
+      <view class="quick" bindtap="goDiary">✎<text>写日记</text></view>
+      <view class="quick" bindtap="goCompanionship">♡<text>陪伴</text></view>
+      <view class="quick" bindtap="goAnniversary">日<text>纪念日</text></view>
+      <view class="quick" bindtap="goMessages">铃<text>消息{{home.unread_message_count?('·'+home.unread_message_count):''}}</text></view>
+      <view class="quick" bindtap="goReminder">+<text>设提醒</text></view>
+      <view class="quick" bindtap="goAI">AI<text>问 AI</text></view>
+      <view class="quick" bindtap="goHealth">♡<text>健康</text></view>
+      <view class="quick" bindtap="goSuggestions">荐<text>建议</text></view>
+    </view>
+
+    <view wx:if="{{home.latest_companionship}}" class="card" bindtap="goCompanionship"><view class="section-title">最近陪伴</view><view class="muted">{{home.latest_companionship.mood}}</view><view>{{home.latest_companionship.content}}</view></view>
+    <view wx:if="{{home.today_anniversaries.length}}" class="card" bindtap="goAnniversary"><view class="section-title">今日纪念日</view><view wx:for="{{home.today_anniversaries}}" wx:key="anniversary_id">{{item.text}}</view></view>
+    <view wx:if="{{home.suggestions.length}}" class="card" bindtap="goSuggestions"><view class="section-title">AI 个性化建议</view><view wx:for="{{home.suggestions}}" wx:key="id" class="list-row"><view class="grow"><view>{{item.title}}</view><view class="muted">{{item.content}}</view></view></view></view>
+  </block>
+</view>

@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="top"><view class="title">我的</view><view class="icon" data-url="/pages/settings/settings" bindtap="go">⚙</view></view>
+  <view class="card"><view class="row"><image class="avatar" src="{{user.avatar || '/images/copet-user-a.svg'}}" /><view class="grow"><view class="section-title">{{user.nickname}}</view><view class="muted">手机号 {{user.phone_masked || '未绑定'}} · {{user.pet_role}}</view><view class="tag-row"><view class="tag green">已登录</view><view class="tag">社区展示名：{{user.community_name}}</view></view></view></view></view>
+  <view class="list-row" data-url="/pages/pet-form/pet-form" bindtap="go"><view class="icon">宠</view><view class="grow"><view>宠物档案</view><view class="muted">多宠管理、默认宠物、归档删除</view></view></view>
+  <view class="list-row" data-url="/pages/family/family" bindtap="go"><view class="icon">家</view><view class="grow"><view>家庭成员</view><view class="muted">邀请家人、共享宠物和提醒</view></view></view>
+  <view class="list-row" data-url="/pages/messages/messages" bindtap="go"><view class="icon">信</view><view class="grow"><view>消息中心</view><view class="muted">提醒、互动、审核和系统消息</view></view></view>
+  <view class="list-row" data-url="/pages/my-posts/my-posts" bindtap="go"><view class="icon">发</view><view class="grow"><view>我的发布</view><view class="muted">社区内容与审核状态</view></view></view>
+  <view class="list-row" data-url="/pages/my-favorites/my-favorites" bindtap="go"><view class="icon">藏</view><view class="grow"><view>我的收藏</view><view class="muted">收藏的社区内容</view></view></view>
+  <view class="list-row" data-url="/pages/annual-report/annual-report" bindtap="go"><view class="icon">年</view><view class="grow"><view>年度陪伴报告</view><view class="muted">P2 可分享报告</view></view></view>
+  <view class="list-row" data-url="/pages/services/services" bindtap="go"><view class="icon">服</view><view class="grow"><view>宠物服务</view><view class="muted">医院、美容、寄养等信息</view></view></view>
+  <view class="list-row" data-url="/pages/membership/membership" bindtap="go"><view class="icon">♕</view><view class="grow"><view>会员权益</view><view class="muted">P2 Mock 支付与权益检查</view></view></view>
+  <view class="list-row" data-url="/pages/feedback/feedback" bindtap="go"><view class="icon">反</view><view class="grow"><view>客服 / 反馈</view><view class="muted">提交内测问题和建议</view></view></view>
+  <view class="card"><view class="section-head"><view class="section-title">隐私设置</view><view class="link" data-url="/pages/agreement/agreement?type=privacy" bindtap="go">协议隐私</view></view><view class="list-row"><view class="grow"><view>日记默认私密</view><view class="muted">新建日记初始为私密</view></view><view class="switch on"></view></view><view class="list-row"><view class="grow"><view>允许被关注</view></view><view class="switch on"></view></view><view class="list-row"><view class="grow"><view>展示同城</view><view class="muted">默认关闭</view></view><view class="switch"></view></view></view>
+  <button class="btn secondary" bindtap="logout">退出登录</button>
+</view>

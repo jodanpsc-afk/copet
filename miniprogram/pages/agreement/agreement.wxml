@@ -1,0 +1,1 @@
+<view class="container" wx:if="{{doc}}"><view class="card"><view class="title">{{doc.title}}</view><view style="margin-top:24rpx;line-height:1.8">{{doc.content}}</view></view></view>

@@ -1,0 +1,1 @@
+<view class="container"><view class="card"><view class="section-title">加入家庭协同</view><view class="muted">接受后你可以查看共享宠物并共同完成提醒。</view><button class="btn" bindtap="accept">接受邀请</button></view><view wx:if="{{result}}" class="notice">已加入 {{result.pet.name}} 的家庭协同。</view></view>
