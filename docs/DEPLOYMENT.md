@@ -46,7 +46,7 @@ APP_PORT=3000
 APP_HOST=0.0.0.0
 DATA_DIR=./data
 UPLOAD_DIR=./uploads
-PUBLIC_BASE_URL=http://110.40.173.180:3000
+PUBLIC_BASE_URL=http://110.40.173.180
 JWT_SECRET=<long-random-secret>
 AI_API_KEY=
 AI_BASE_URL=
@@ -56,7 +56,7 @@ AI_MODEL=claude-opus-4-8
 Health check:
 
 ```bash
-curl http://110.40.173.180:3000/api/health
+curl http://110.40.173.180/api/health
 ```
 
 ## Mini program trial
@@ -64,7 +64,9 @@ curl http://110.40.173.180:3000/api/health
 `miniprogram/utils/config.js` currently points to:
 
 ```text
-http://110.40.173.180:3000
+http://110.40.173.180
 ```
 
-This is suitable for WeChat Developer Tools when domain validation is disabled. Real phone preview/release normally requires an HTTPS domain configured in the WeChat Mini Program backend. To make that production-ready, bind a domain to the server, issue a TLS certificate, proxy it to `127.0.0.1:3000`, then change `baseUrl` to the HTTPS URL.
+This is suitable for WeChat Developer Tools when domain validation is disabled. The server runs Node on `127.0.0.1:3000` and exposes it through nginx on port `80`.
+
+Real phone preview/release normally requires an HTTPS domain configured in the WeChat Mini Program backend. To make that production-ready, bind a domain to the server, issue a TLS certificate, proxy it to `127.0.0.1:3000`, then change `baseUrl` to the HTTPS URL.
